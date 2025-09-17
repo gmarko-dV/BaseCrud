@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head><title>Mascotas</title></head>
+<body>
+  <h1>Listado de Mascotas</h1>
+  <a href="{% url 'crear_mascota' %}">➕ Nueva Mascota</a>
+  <ul>
+    {% for mascota in mascotas %}
+      <li>
+        {{ mascota.nombre }} - {{ mascota.especie }} ({{ mascota.edad }} años)
+        <a href="{% url 'editar_mascota' mascota.pk %}">Editar</a>
+      </li>
+    {% empty %}
+      <li>No hay mascotas registradas.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
